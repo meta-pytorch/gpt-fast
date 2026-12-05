@@ -45,6 +45,11 @@ def multinomial_sample_one_no_sync(probs_sort): # Does multinomial sampling with
     return torch.argmax(probs_sort / q, dim=-1, keepdim=True).to(dtype=torch.int)
 
 def logits_to_probs(logits, temperature: float = 1.0, top_k: Optional[int] = None):
+    if top_k is not None and (
+        not isinstance(top_k, int) or isinstance(top_k, bool) or top_k <= 0
+    ):
+        raise ValueError("top_k must be a positive integer or None")
+
     logits = logits / max(temperature, 1e-5)
 
     if top_k is not None:
