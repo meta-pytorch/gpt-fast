@@ -37,6 +37,7 @@ create_block_mask = torch.compile(create_block_mask)
 wd = Path(__file__).parent.parent.resolve()
 sys.path.append(str(wd))
 
+from checkpoint_utils import load_model_checkpoint
 from model import Transformer
 from tokenizer import get_tokenizer
 
@@ -252,7 +253,7 @@ def _load_model(checkpoint_path, device, precision, use_tp):
     checkpoint = torch.load(str(checkpoint_path), mmap=True, weights_only=True)
     if "model" in checkpoint and "stories" in str(checkpoint_path):
         checkpoint = checkpoint["model"]
-    model.load_state_dict(checkpoint, assign=True)
+    load_model_checkpoint(model, checkpoint)
 
     if use_tp:
         from tp import apply_tp
