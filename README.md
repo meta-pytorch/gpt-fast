@@ -149,6 +149,13 @@ Model definition in `model.py`, generation code in `generate.py`.
 python generate.py --compile --checkpoint_path checkpoints/$MODEL_REPO/model.pth --prompt "Hello, my name is"
 ```
 
+When a fine-tuned checkpoint is in a custom directory, pass the same model
+name used for conversion so generation selects its architecture and tokenizer:
+
+```bash
+python generate.py --checkpoint_path checkpoints/my-fine-tune/model.pth --model_name llama-3.1-70b
+```
+
 To squeeze out a little bit more performance, you can also compile the prefill with `--compile_prefill`. This will increase compilation times though.
 
 ## Quantization
